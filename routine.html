@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Study Routine</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background:
+    linear-gradient(rgba(255,255,255,0.6), rgba(240,253,244,0.7)),
+    url('https://images.unsplash.com/photo-1492724441997-5dc865305da7');
+  background-size: cover;
+}
+
+nav {
+  background: rgba(255,255,255,0.7);
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  margin: 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+h1 {
+  text-align: center;
+  color: #1b4332;
+}
+
+.container {
+  padding: 20px;
+}
+
+.controls {
+  text-align: center;
+}
+
+button {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.add { background: #2e7d32; color: white; }
+.remove { background: #d32f2f; color: white; }
+
+table {
+  margin: auto;
+  border-collapse: collapse;
+  width: 95%;
+  max-width: 900px;
+  background: rgba(255,255,255,0.7);
+}
+
+th {
+  background: #2e7d32;
+  color: white;
+  padding: 10px;
+}
+
+td {
+  padding: 10px;
+  text-align: center;
+}
+
+td[contenteditable] {
+  background: rgba(255,255,255,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">🏠 Home</a>
+  <a href="routine.html">📚 Routine</a>
+  <a href="goals.html">🎯 Goals</a>
+  <a href="#">📘 Subjects</a>
+  <a href="#">📊 Progress</a>
+  <a href="#">👤 Profile</a>
+  <a href="#">⚙ Settings</a>
+</nav>
+
+<div style="text-align:center; margin-top:20px;">
+  <input id="routineInput" placeholder="Routine name">
+  <button onclick="setName()">Set Name</button>
+  <h1 id="title">📚 My Study Routine</h1>
+</div>
+
+<div class="container">
+
+<div class="controls">
+  <button class="add" onclick="addRow()">➕ Add Time</button>
+  <button class="remove" onclick="removeRow()">❌ Remove</button>
+</div>
+
+<table id="schedule">
+<tr>
+<th>Time</th><th>Sun</th><th>Mon</th><th>Tue</th>
+<th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+</tr>
+
+<tr>
+<th contenteditable="true">6-8 AM</th>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+</tr>
+
+</table>
+</div>
+
+<script>
+const table = document.getElementById("schedule");
+
+// Load saved data
+window.onload = function () {
+  const user = localStorage.getItem("user");
+
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const savedTable = localStorage.getItem("table");
+  const savedName = localStorage.getItem("name");
+
+  if (savedTable) table.innerHTML = savedTable;
+  if (savedName) document.getElementById("title").innerText = "📚 " + savedName;
+};
+
+function save() {
+  localStorage.setItem("table", table.innerHTML);
+}
+
+function setName() {
+  const val = document.getElementById("routineInput").value;
+  if (val) {
+    document.getElementById("title").innerText = "📚 " + val;
+    localStorage.setItem("name", val);
+  }
+}
+
+function addRow() {
+  const row = table.insertRow();
+
+  let time = row.insertCell(0);
+  time.contentEditable = true;
+  time.innerText = "New";
+
+  for (let i = 1; i <= 7; i++) {
+    let cell = row.insertCell(i);
+    cell.contentEditable = true;
+  }
+
+  save();
+}
+
+function removeRow() {
+  if (table.rows.length > 2) {
+    table.deleteRow(-1);
+    save();
+  }
+}
+
+table.addEventListener("input", save);
+</script>
+
+</body>
+</html>

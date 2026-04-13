@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome Dashboard</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap');
+
+#splashText {
+  font-size: 48px;
+  font-weight: 700;
+
+  color: #ffffff; /* clean white */
+  text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+
+  animation: pop 1s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.45); /* DARK OVERLAY */
+  z-index: 0;
+}
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+
+  background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  padding: 30px;
+}
+
+.header h1 {
+  color: #1b4332;
+  font-size: 36px;
+}
+
+.header p {
+  color: #555;
+}
+
+/* CARDS */
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.85);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card h3 {
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+/* SUMMARY */
+.stats {
+  max-width: 800px;
+  margin: 20px auto;
+  background: rgba(255,255,255,0.85);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stats h3 {
+  color: #1b4332;
+}
+
+.fade-text {
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  padding: 12px;
+}
+
+.card h3 {
+  font-size: 16px;
+}
+
+.card p {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+#splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #e8f5e9, #ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+
+#splashText {
+  font-size: 48px;
+  font-weight: 700;
+
+  color: #ffffff; /* clean white */
+  text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+#bgOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+
+  transition: 1s ease;
+}
+
+#splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(2px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+
+#splashText {
+  font-size: 48px;
+  color: #1b4332;
+  font-weight: bold;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.header,
+.container,
+.stats {
+  position: relative;
+  z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div id="bgOverlay"></div>
+
+<div id="splash">
+  <h1 id="splashText">👋 Welcome</h1>
+</div>
+
+#splash {
+  z-index: 9999;
+}
+<div class="header">
+  <h1 id="welcome" class="fade-text">👋 Welcome</h1>
+  <p class="subtitle">Your personalized study dashboard</p>
+</div>
+
+<!-- STATS CARDS -->
+<div class="container">
+
+  <div class="card">
+    <h3>🎂 Age</h3>
+    <p id="age"></p>
+  </div>
+
+  <div class="card">
+    <h3>🌍 Country</h3>
+    <p id="country"></p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Study Goal</h3>
+    <p id="goal"></p>
+  </div>
+
+  <div class="card">
+    <h3>📚 Study Hours</h3>
+    <p id="hours"></p>
+  </div>
+
+</div>
+
+<!-- SUMMARY -->
+<div class="stats">
+  <h3>📊 Study Overview</h3>
+  <p id="summary"></p>
+</div>
+
+<script>
+const user = JSON.parse(localStorage.getItem("userProfile"));
+
+if (!user) {
+  window.location.href = "login.html";
+}
+window.onload = function () {
+
+// set splash text
+document.getElementById("splashText").innerText =
+  "👋 Welcome " + user.name;
+
+// hide dashboard initially
+document.querySelector(".header").style.display = "none";
+document.querySelector(".container").style.display = "none";
+document.querySelector(".stats").style.display = "none";
+
+// after 3 seconds hide splash and show page
+setTimeout(() => {
+  const splash = document.getElementById("splash");
+  splash.style.opacity = "0";
+
+  setTimeout(() => {
+    splash.style.display = "none";
+
+    document.querySelector(".header").style.display = "block";
+    document.querySelector(".container").style.display = "grid";
+    document.querySelector(".stats").style.display = "block";
+
+  }, 1000);
+
+}, 3000);
+
+// load data
+document.getElementById("age").innerText = user.age;
+document.getElementById("country").innerText = user.country;
+document.getElementById("goal").innerText = user.goal;
+document.getElementById("hours").innerText = user.hours + " hrs/day";
+
+document.getElementById("summary").innerText =
+"You are a " + user.level + " learner who prefers " + user.style +
+". You enjoy: " + user.hobbies.join(", ") + ". Stay consistent 🔥";
+}
+</script>
+
+</body>
+</html>

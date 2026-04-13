@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Study Planner</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background:
+    linear-gradient(rgba(255,255,255,0.7), rgba(240,253,244,0.7)),
+    url('https://images.unsplash.com/photo-1509062522246-3755977927d7');
+  background-size: cover;
+}
+
+/* TOP LOGIN BUTTON */
+.top-bar {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+}
+
+.top-bar button {
+  padding: 12px 20px;
+  font-size: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #2e7d32;
+  color: white;
+  cursor: pointer;
+}
+
+/* HERO SECTION */
+.hero {
+  text-align: center;
+  margin-top: 80px;
+  padding: 10px 20px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  color: #1b4332;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #444;
+  font-size: 17px;
+  max-width: 650px;
+  margin: auto;
+}
+
+/* INFO SECTION */
+.info-box {
+  margin: 30px auto;
+  max-width: 800px;
+  background: rgba(255,255,255,0.7);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  color: #333;
+}
+
+/* CARDS */
+.container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 30px;
+}
+
+.card {
+  width: 240px;
+  background: rgba(255,255,255,0.85);
+  padding: 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card h2 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #555;
+  font-size: 14px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #555;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN BUTTON -->
+<div class="top-bar">
+  <button onclick="login()">Login / Signup</button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>✨ What Can You Do Here?</h1>
+  <p>Plan your study routine, track your goals, and build strong study habits — all in one simple place.</p>
+</div>
+
+<!-- INFO BOX -->
+<div class="info-box">
+  <h3>📌 About This Planner</h3>
+  <p>
+    This tool helps students stay organized, manage time effectively, and improve productivity.
+    You can create daily routines, set goals, and track your learning progress easily.
+  </p>
+</div>
+
+<!-- CARDS -->
+<div class="container">
+
+  <div class="card" onclick="goTo('routine.html')">
+    <h2>📚 Routine</h2>
+    <p>Create and manage your daily study schedule</p>
+  </div>
+
+  <div class="card" onclick="goTo('goals.html')">
+    <h2>🎯 Goals</h2>
+    <p>Set and track your study targets</p>
+  </div>
+
+  <div class="card">
+    <h2>📘 Subjects</h2>
+    <p>Organize your study subjects (coming soon)</p>
+  </div>
+
+  <div class="card">
+    <h2>📊 Progress</h2>
+    <p>Track your improvement (coming soon)</p>
+  </div>
+
+</div>
+
+<footer>
+  Built for students 💚 | Stay consistent, stay successful
+</footer>
+
+<script>
+function goTo(page) {
+  window.location.href = page;
+}
+
+function login() {
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

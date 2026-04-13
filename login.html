@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Profile - Study Planner</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(rgba(255,255,255,0.6), rgba(240,253,244,0.7)),
+    url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f');
+  background-size: cover;
+}
+
+.card {
+  width: 380px;
+  padding: 25px;
+  background: rgba(255,255,255,0.88);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+h1 {
+  color: #1b4332;
+  margin-bottom: 10px;
+}
+
+input, select {
+  width: 90%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  width: 95%;
+  margin: 8px auto;
+}
+
+.row select {
+  flex: 1;
+}
+
+#otherGoal {
+  width: 90%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.hobbies {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin: 10px 0;
+  background: #fafafa;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.hobby-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  padding: 6px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.hobby-item:hover {
+  background: #eaf5ea;
+}
+
+button {
+  width: 95%;
+  padding: 12px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #256628;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>👤 Student Profile</h1>
+  <p>Fill your details to continue</p>
+
+<input id="name" placeholder="Your Name">
+<input id="age" type="number" placeholder="Your Age">
+<select id="country">
+  <option value="">Select Country</option>
+  <option>Nepal</option>
+  <option>India</option>
+  <option>USA</option>
+  <option>UK</option>
+  <option>Australia</option>
+  <option>Canada</option>
+  <option>Other</option>
+</select>
+
+<input id="grade" placeholder="Class / Grade (e.g. 10, 11)">
+<select id="goal" onchange="checkGoal()">
+  <option value="">Study Goal</option>
+  <option>SEE</option>
+  <option>+2</option>
+  <option>College Entrance</option>
+  <option>Exam Prep</option>
+  <option>Other</option>
+</select>
+
+<input id="otherGoal" placeholder="Write your exam type" style="display:none;">
+<input id="hours" type="number" placeholder="Study Hours per Day">
+
+<input id="subject" placeholder="Favorite Subject">
+
+<div class="row">
+  <select id="style">
+    <option value="">Learning Style</option>
+    <option>Visual (Videos, Images)</option>
+    <option>Reading (Books, Notes)</option>
+    <option>Practice (Writing, Solving)</option>
+  </select>
+
+  <select id="level">
+    <option value="">Motivation</option>
+    <option>Low 🔥</option>
+    <option>Medium 🔥🔥</option>
+    <option>High 🔥🔥🔥</option>
+  </select>
+</div>
+
+  <h3 style="text-align:left;">🎯 Select Hobbies (max 10)</h3>
+
+  <div class="hobbies" id="hobbyList">
+    <label class="hobby-item"><input type="checkbox" value="Reading"> Reading</label>
+    <label class="hobby-item"><input type="checkbox" value="Writing"> Writing</label>
+    <label class="hobby-item"><input type="checkbox" value="Sports"> Sports</label>
+    <label class="hobby-item"><input type="checkbox" value="Gaming"> Gaming</label>
+    <label class="hobby-item"><input type="checkbox" value="Music"> Music</label>
+    <label class="hobby-item"><input type="checkbox" value="Dance"> Dance</label>
+    <label class="hobby-item"><input type="checkbox" value="Coding"> Coding</label>
+    <label class="hobby-item"><input type="checkbox" value="Travel"> Travel</label>
+    <label class="hobby-item"><input type="checkbox" value="Drawing"> Drawing</label>
+    <label class="hobby-item"><input type="checkbox" value="Cooking"> Cooking</label>
+    <label class="hobby-item"><input type="checkbox" value="Photography"> Photography</label>
+    <label class="hobby-item"><input type="checkbox" value="Movies"> Movies</label>
+    <label class="hobby-item"><input type="checkbox" value="Others"> Others</label>
+  </div>
+
+  <button onclick="saveProfile()">Continue</button>
+</div>
+
+<script>
+    function checkGoal() {
+  const goal = document.getElementById("goal").value;
+  const other = document.getElementById("otherGoal");
+
+  if (goal === "Other") {
+    other.style.display = "block";
+  } else {
+    other.style.display = "none";
+  }
+}
+
+function saveProfile() {
+  const name = document.getElementById("name").value;
+  const age = document.getElementById("age").value;
+  const country = document.getElementById("country").value;
+
+  const grade = document.getElementById("grade").value;
+  const goalSelect = document.getElementById("goal").value;
+  const otherGoal = document.getElementById("otherGoal").value;
+
+  const finalGoal = goalSelect === "Other" ? otherGoal : goalSelect;
+
+  const hours = document.getElementById("hours").value;
+  const subject = document.getElementById("subject").value;
+
+  const style = document.getElementById("style").value;
+  const level = document.getElementById("level").value;
+
+  const checkboxes = document.querySelectorAll("#hobbyList input:checked");
+
+  if (!name || !age || !country) {
+    alert("Please fill basic details");
+    return;
+  }
+
+  let hobbies = [];
+  checkboxes.forEach(cb => hobbies.push(cb.value));
+
+  const user = {
+    name,
+    age,
+    country,
+    grade,
+    goal: finalGoal,
+    hours,
+    subject,
+    style,
+    level,
+    hobbies
+  };
+
+  localStorage.setItem("userProfile", JSON.stringify(user));
+  localStorage.setItem("user", name);
+
+  // ✅ FIXED REDIRECT
+  window.location.href = "welcome.html";
+}
+</script>
+
+</body>
+</html>
